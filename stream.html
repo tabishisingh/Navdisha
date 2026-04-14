@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Analysis - Navdisha Career Recommendation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navdisha-green-light': '#E9F5EF',
+                        'navdisha-green': '#9AE6B4',
+                        'navdisha-dark-text': '#2D3748',
+                        'navdisha-button-green': '#48BB78',
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7FAFC;
+        }
+    </style>
+</head>
+<body class="text-navdisha-dark-text">
+
+   <!-- NAVBAR START -->
+<style>
+  .nav {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .brand {
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    text-decoration: none; 
+    color: inherit;
+  }
+  .brand .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #2aa65b, #24924b);
+    box-shadow: 0 6px 14px rgba(36,146,75,0.15);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    margin-left: 18px;
+    flex: 1;
+    justify-content: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(15,23,36,0.85);
+    padding: 12px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .nav-links a.active,
+  .nav-links a:hover {
+    color: #2aa65b;
+    box-shadow: inset 0 -2px 0 0 #2aa65b;
+  }
+  .auth {
+    display: flex; 
+    gap: 10px; 
+    align-items: center;
+  }
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  /* Responsive */
+  @media (max-width:1000px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;margin-left:auto;}
+  }
+</style>
+
+<div class="nav">
+  <a class="brand" href="#">
+     <div class="header">
+      <img src="sih photo.jpg" alt="Navdisha Logo" style="height: 60px; width: 60px; vertical-align: middle;">
+      <span style="display: none;">Navdisha</span> <!-- Keep text for accessibility if needed -->
+    </div>
+    <div>
+      <h1>Navdisha</h1>
+      <div style="font-size:11px;color:#6b7280">"Find Your Stream . Fuel Your Dream"</div>
+    </div>
+  </a>
+
+  <nav class="nav-links">
+    <a href="index.html" >Home</a>
+    <a href="stream.html" class="active">Career Analysis</a>
+    <a href="career.html">Career Paths & Roadmaps</a>
+    <a href="roadmap.html">Progress Tracker</a>
+    <a href="colleges.html">Colleges</a>
+    <a href="exams.html">Exams</a>
+     <a href="profile.html">
+  <img src="https://i.pinimg.com/564x/3f/9f/5b/3f9f5b8c9f31ce16c79d48b9eeda4de0.jpg" alt="Profile" class="profile-logo" width="40" height="40">
+</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <div class="auth">
+    <button class="menu-toggle" onclick="toggleLinks()">☰</button>
+  </div>
+</div>
+
+<script>
+  function toggleLinks(){
+    const links = document.querySelector('.nav-links');
+    if(!links) return;
+    links.style.display = (links.style.display === 'flex') ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.alignItems = 'center';
+    links.style.gap = '8px';
+    links.style.padding = '12px 0';
+  }
+</script>
+<!-- NAVBAR END -->
+
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Hero Section -->
+        <section class="flex flex-col lg:flex-row items-center justify-between bg-navdisha-green-light rounded-2xl p-8 mb-12 shadow-lg">
+            <div class="lg:w-1/2 pr-0 lg:pr-12 text-center lg:text-left mb-8 lg:mb-0">
+                <span class="inline-block bg-navdisha-green text-white text-sm font-semibold px-4 py-1 rounded-full mb-4">Start your journey</span>
+                <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-4">
+                    Now explore careers, choose the right stream, and build a bright future
+                </h1>
+                <p class="text-lg font-medium mb-6">
+                    Navdisha uses smart guidance and curated roadmaps to help students select streams after 10th/12th, discover career paths, and prepare for the exams that matter.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 items-center justify-center lg:justify-start">
+                    <button class="bg-navdisha-button-green text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-green-600 transition-colors w-full sm:w-auto">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+            <div class="lg:w-1/2">
+                <img src="https://img.freepik.com/premium-photo/online-education-students-learning-studying_21085-89344.jpg?semt=ais_incoming&w=740&q=80" alt="Students exploring career options" class="rounded-2xl shadow-xl w-full">
+            </div>
+        </section>
+
+        <!-- Stream & Career Selection Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Card 1: Stream Selection after 10th -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-start">
+                <h2 class="text-3xl font-bold mb-4">Stream Selection after 10th</h2>
+                <p class="text-gray-600 mb-6">
+                    Not sure which stream to choose after your 10th-grade exams? Take this short AI-powered quiz to understand your interests, aptitudes, and personality to find the perfect match: Science, Commerce, or Humanities.
+                </p>
+                <button id="stream-quiz-btn" class="mt-auto bg-navdisha-button-green text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-green-600 transition-colors"  onclick="chooseQuiz('after10')">
+                    Start Stream Analysis Quiz
+                </button>
+            </div>
+
+            <!-- Card 2: Career Selection after 12th -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-start">
+                <h2 class="text-3xl font-bold mb-4">Career Selection after 12th</h2>
+                <p class="text-gray-600 mb-6">
+                    Just finished 12th grade and looking for the next step? Our AI-driven career path analysis will help you discover diverse career options, professional courses, and colleges that align with your chosen stream and future goals.
+                </p>
+                <button id="career-quiz-btn" class="mt-auto bg-navdisha-button-green text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-green-600 transition-colors"  onclick="chooseQuiz('after12')">
+                    Start Career Analysis Quiz
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for the Quiz -->
+    <div id="quiz-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 hidden">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-2xl w-full relative">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            <h3 id="quiz-title" class="text-2xl font-bold mb-4"></h3>
+            <div id="quiz-container">
+                <!-- Content will be dynamically injected here -->
+                <div id="loading-spinner" class="text-center p-8">
+                    <svg class="animate-spin h-10 w-10 text-navdisha-button-green mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <p class="mt-4 text-lg text-gray-600">Generating personalized questions...</p>
+                </div>
+                <div id="quiz-content" class="hidden">
+                    <div id="question-card" class="bg-gray-50 p-6 rounded-lg mb-6">
+                        <p id="question-text" class="text-xl font-medium mb-4"></p>
+                        <div id="options-container" class="space-y-3"></div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <button id="prev-btn" class="bg-gray-200 text-gray-800 font-semibold py-2 px-6 rounded-full hover:bg-gray-300 transition-colors hidden">Previous</button>
+                        <button id="next-btn" class="bg-navdisha-button-green text-white font-semibold py-2 px-6 rounded-full hover:bg-green-600 transition-colors">Next</button>
+                    </div>
+                </div>
+                <div id="result-card" class="bg-gray-50 p-6 rounded-lg hidden">
+                    <h4 class="text-xl font-bold mb-4">Your Recommended Path</h4>
+                    <p id="result-text" class="text-gray-800"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // IMPORTANT: Replace this with your actual API key from Google AI Studio.
+        // The API key is required to make the AI model calls.
+        const apiKey = "AIzaSyDw5fLpR2-d3QJCOae3Tt7tFHWewPyizGY"; 
+        const quizModal = document.getElementById('quiz-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const streamQuizBtn = document.getElementById('stream-quiz-btn');
+        const careerQuizBtn = document.getElementById('career-quiz-btn');
+        const quizTitle = document.getElementById('quiz-title');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const quizContent = document.getElementById('quiz-content');
+        const resultCard = document.getElementById('result-card');
+        const resultText = document.getElementById('result-text');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+
+        let quizQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+
+        // Function to show/hide modal
+        function toggleModal(show = true) {
+            quizModal.classList.toggle('hidden', !show);
+        }
+
+        // Function to make API call to Gemini
+        async function callGeminiAPI(prompt) {
+            if (!apiKey) {
+                console.error("API key is not set. Please provide your API key to use the AI functionality.");
+                throw new Error("API key missing.");
+            }
+
+            // Using the faster gemini-1.5-flash-latest model
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`;
+            const systemPrompt = `You are a professional, helpful career counselor. Generate quiz questions and recommendations for a career guidance system.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                "question": { "type": "STRING" },
+                                "options": {
+                                    "type": "ARRAY",
+                                    "items": { "type": "STRING" }
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                console.error('API call failed with status:', response.status, await response.text());
+                throw new Error('Failed to fetch data from API');
+            }
+
+            const result = await response.json();
+            const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            
+            if (!jsonText) {
+                console.error("No content received from API.");
+                throw new Error("No content received from API.");
+            }
+
+            try {
+                return JSON.parse(jsonText);
+            } catch (e) {
+                console.error("Failed to parse JSON response:", e);
+                console.error("Received text:", jsonText);
+                throw new Error("Invalid JSON response.");
+            }
+        }
+
+        // Function to display a question
+        function displayQuestion() {
+            const question = quizQuestions[currentQuestionIndex];
+            questionText.textContent = question.question;
+            optionsContainer.innerHTML = '';
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('w-full', 'text-left', 'py-3', 'px-4', 'rounded-full', 'border', 'border-gray-200', 'bg-white', 'hover:bg-navdisha-green-light', 'transition-colors');
+                button.addEventListener('click', () => selectOption(option));
+                optionsContainer.appendChild(button);
+            });
+            prevBtn.classList.toggle('hidden', currentQuestionIndex === 0);
+            nextBtn.textContent = currentQuestionIndex === quizQuestions.length - 1 ? 'Get Recommendation' : 'Next';
+        }
+
+        // Function to handle option selection
+        function selectOption(option) {
+            userAnswers[currentQuestionIndex] = option;
+            // Highlight selected option
+            optionsContainer.querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('bg-navdisha-green', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-800');
+                if (btn.textContent === option) {
+                    btn.classList.add('bg-navdisha-green', 'text-white');
+                    btn.classList.remove('bg-white', 'text-gray-800');
+                }
+            });
+        }
+
+        // Function to handle next button click
+        async function handleNext() {
+            if (userAnswers[currentQuestionIndex] === undefined) {
+                return; // Prevent moving forward without an answer
+            }
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            } else {
+                // End of quiz, get recommendation
+                loadingSpinner.classList.remove('hidden');
+                quizContent.classList.add('hidden');
+                const answersPrompt = userAnswers.map((answer, index) => `Question ${index + 1}: ${quizQuestions[index].question}\nAnswer: ${answer}`).join('\n\n');
+                const recommendationPrompt = `Based on the following quiz answers, provide a concise and helpful career or stream recommendation. Explain your reasoning and suggest 2-3 specific paths.
+                \n\n${answersPrompt}`;
+                
+                try {
+                    const recommendation = await callGeminiAPI(recommendationPrompt);
+                    resultText.textContent = recommendation[0]?.question || "No recommendation found.";
+                    loadingSpinner.classList.add('hidden');
+                    quizContent.classList.add('hidden');
+                    resultCard.classList.remove('hidden');
+                } catch (error) {
+                    console.error('Failed to get recommendation:', error);
+                    resultText.textContent = 'Failed to generate recommendation. Please try again.';
+                    loadingSpinner.classList.add('hidden');
+                    resultCard.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Function to handle previous button click
+        function handlePrev() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+                // Restore selected option
+                const selectedOption = userAnswers[currentQuestionIndex];
+                if (selectedOption) {
+                    selectOption(selectedOption);
+                }
+            }
+        }
+
+        // Event listeners
+        streamQuizBtn.addEventListener('click', async () => {
+            toggleModal();
+            quizTitle.textContent = "Stream Selection Quiz";
+            loadingSpinner.classList.remove('hidden');
+            quizContent.classList.add('hidden');
+            resultCard.classList.add('hidden');
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            const prompt = `Generate a JSON array of 5 multiple-choice questions for a student to help them choose a stream after 10th grade. The options should cover interests related to Science, Commerce, and Humanities. Each object should have a "question" and an "options" array.`;
+            try {
+                quizQuestions = await callGeminiAPI(prompt);
+                if (quizQuestions && quizQuestions.length > 0) {
+                    loadingSpinner.classList.add('hidden');
+                    quizContent.classList.remove('hidden');
+                    displayQuestion();
+                } else {
+                    loadingSpinner.classList.add('hidden');
+                    resultText.textContent = 'Could not generate questions. Please try again.';
+                    resultCard.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error(error);
+                loadingSpinner.classList.add('hidden');
+                resultText.textContent = 'Failed to generate questions. Please try again.';
+                resultCard.classList.remove('hidden');
+            }
+        });
+
+        careerQuizBtn.addEventListener('click', async () => {
+            toggleModal();
+            quizTitle.textContent = "Career Selection Quiz";
+            loadingSpinner.classList.remove('hidden');
+            quizContent.classList.add('hidden');
+            resultCard.classList.add('hidden');
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            const prompt = `Generate a JSON array of 5 multiple-choice questions for a student to help them choose a career path after 12th grade. The options should cover a range of career fields like Engineering, Medicine, Business, Arts, Law, and Design. Each object should have a "question" and an "options" array.`;
+            try {
+                quizQuestions = await callGeminiAPI(prompt);
+                if (quizQuestions && quizQuestions.length > 0) {
+                    loadingSpinner.classList.add('hidden');
+                    quizContent.classList.remove('hidden');
+                    displayQuestion();
+                } else {
+                    loadingSpinner.classList.add('hidden');
+                    resultText.textContent = 'Could not generate questions. Please try again.';
+                    resultCard.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error(error);
+                loadingSpinner.classList.add('hidden');
+                resultText.textContent = 'Failed to generate questions. Please try again.';
+                resultCard.classList.remove('hidden');
+                }
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            toggleModal(false);
+        });
+
+        nextBtn.addEventListener('click', handleNext);
+        prevBtn.addEventListener('click', handlePrev);
+        
+    </script>
+    <script>
+  function chooseQuiz(type) {
+    localStorage.setItem("quizType", type);
+    window.location.href = "quiz.html"; // redirect to quiz page
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Navdisha — Login / Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2aa65b;
+      --secondary: #7b5cf5;
+      --bg: #f2fff7;
+      --radius: 16px;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: 40px 0;
+    }
+
+    .container {
+      position: relative;
+      width: 360px;
+      height: 500px;
+    }
+    .card {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      padding: 32px 28px;
+      transition: opacity 0.5s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .card.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+    h2 {margin:0 0 20px;font-weight:600}
+    h4 {margin:10px 0}
+    .input {
+      width:100%;
+      margin-bottom:14px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid #ddd;
+      font-size:14px;
+    }
+    .btn {
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:12px;
+      background: linear-gradient(90deg,var(--primary),var(--secondary));
+      color:white;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .switch {
+      font-size:14px;
+      margin-top:12px;
+      text-align:center;
+    }
+    .switch a {
+      color:var(--secondary);
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+    }
+    .header {
+      text-align:center;
+      background: linear-gradient(135deg,var(--primary),var(--secondary));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      font-size:22px;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+    .logo-splash {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg);
+      z-index: 10;
+      opacity: 1;
+      transition: opacity 1s ease-out;
+    }
+    .logo-splash.hidden { opacity: 0; pointer-events: none; }
+    .logo-splash img {
+      width: 300px;
+      height: auto;
+      animation: bounceIn 1s ease-out forwards;
+    }
+    .logo-splash p {
+      margin-top: 20px;
+      font-size: 3rem;
+      font-weight: 700;
+      font-family: 'Georgia', serif;
+      color: var(--primary);
+      opacity: 0;
+      transform: scale(0.5);
+      animation: zoomIn 1s ease-out 0.5s forwards;
+    }
+    @keyframes zoomIn { to { opacity: 1; transform: scale(1); } }
+    @keyframes bounceIn {
+      0% { transform: scale(0.1); opacity: 0; }
+      60% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash screen -->
+  <div class="logo-splash" id="logoSplash">
+    <img src="sih photo.jpg" alt="Navdisha Logo">
+    <p>Navdisha</p>
+  </div>
+
+  <div class="container">
+    <!-- Login card -->
+    <div class="card login active" id="loginCard">
+      <img src="sih photo.jpg" alt="Logo" style="display:block; margin: 0 auto 20px auto; max-width: 180px; height: auto;">
+      <div class="header"><h2>Navdisha</h2></div>
+      <h4>Login</h4>
+      <input class="input" type="text" placeholder="Phone or Email"/>
+      <input class="input" type="password" placeholder="Password"/>
+      <button class="btn" onclick="window.location.href='index.html'">Login</button>
+      <div class="switch">Don't have an account? <a onclick="switchCard('signup')">Sign up</a></div>
+    </div>
+
+    <!-- Signup card -->
+    <div class="card signup" id="signupCard">
+      <div class="header">Navdisha</div>
+      <h2>Create Account</h2>
+      <input class="input" type="text" placeholder="Full Name"/>
+      <input class="input" type="text" placeholder="E-Mail"/>
+      <input class="input" type="password" placeholder="Password"/>
+      <button class="btn" onclick="window.location.href='index.html'">Sign Up</button>
+      <div class="switch">Already have an account? <a onclick="switchCard('login')">Login</a></div>
+    </div>
+  </div>
+
+  <script>
+    function switchCard(type){
+      const login=document.getElementById('loginCard');
+      const signup=document.getElementById('signupCard');
+      if(type==='signup'){
+        signup.classList.add('active');
+        login.classList.remove('active');
+      } else {
+        login.classList.add('active');
+        signup.classList.remove('active');
+      }
+    }
+
+    // Splash screen handling
+    document.addEventListener('DOMContentLoaded', () => {
+      const logoSplash = document.getElementById('logoSplash');
+      setTimeout(() => {
+        logoSplash.classList.add('hidden');
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

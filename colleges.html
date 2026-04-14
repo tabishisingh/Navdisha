@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colleges - Navdisha</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navdisha-green-light': '#E9F5EF',
+                        'navdisha-green': '#9AE6B4',
+                        'navdisha-dark-text': '#2D3748',
+                        'navdisha-button-green': '#48BB78',
+                        'navdisha-link-color': '#4A5568',
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7FAFC;
+        }
+        .college-card {
+            background-color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .college-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-header-bg {
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="text-navdisha-dark-text">
+
+   <!-- NAVBAR START -->
+<style>
+  .nav {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .brand {
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    text-decoration: none; 
+    color: inherit;
+  }
+  .brand .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #2aa65b, #24924b);
+    box-shadow: 0 6px 14px rgba(36,146,75,0.15);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    margin-left: 18px;
+    flex: 1;
+    justify-content: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(15,23,36,0.85);
+    padding: 12px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .nav-links a.active,
+  .nav-links a:hover {
+    color: #2aa65b;
+    box-shadow: inset 0 -2px 0 0 #2aa65b;
+  }
+  .auth {
+    display: flex; 
+    gap: 10px; 
+    align-items: center;
+  }
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  /* Responsive */
+  @media (max-width:1000px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;margin-left:auto;}
+  }
+</style>
+
+<div class="nav">
+  <a class="brand" href="#">
+    
+     <div class="header">
+      <img src="sih photo.jpg" alt="Navdisha Logo" style="height: 60px; width: 60px; vertical-align: middle;">
+      <span style="display: none;">Navdisha</span> <!-- Keep text for accessibility if needed -->
+    </div>
+    <div>
+      <h1>Navdisha</h1>
+      <div style="font-size:11px;color:#6b7280">"Find Your Stream . Fuel Your Dream"</div>
+    </div>
+  </a>
+
+  <nav class="nav-links">
+    <a href="index.html" >Home</a>
+    <a href="stream.html">Stream Analysis</a>
+    <a href="career.html">Career Paths</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="colleges.html" class="active">Colleges</a>
+    <a href="exams.html">Exams</a>
+     <a href="profile.html">
+  <img src="https://i.pinimg.com/564x/3f/9f/5b/3f9f5b8c9f31ce16c79d48b9eeda4de0.jpg" alt="Profile" class="profile-logo" width="40" height="40">
+</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <div class="auth">
+    <button class="menu-toggle" onclick="toggleLinks()">☰</button>
+  </div>
+</div>
+
+<script>
+  function toggleLinks(){
+    const links = document.querySelector('.nav-links');
+    if(!links) return;
+    links.style.display = (links.style.display === 'flex') ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.alignItems = 'center';
+    links.style.gap = '8px';
+    links.style.padding = '12px 0';
+  }
+</script>
+<!-- NAVBAR END -->
+
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <section class="p-8 rounded-2xl flex flex-col items-center">
+            <h1 class="text-3xl font-bold mb-6 text-center text-navdisha-dark-text">Recommended Colleges</h1>
+            <div id="loading-spinner" class="text-center p-8">
+                <svg class="animate-spin h-10 w-10 text-navdisha-button-green mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p class="mt-4 text-lg text-navdisha-dark-text">Finding colleges for your career path...</p>
+            </div>
+            
+            <div id="college-suggestions" class="w-full hidden">
+                <h2 class="text-2xl font-semibold mb-4 text-navdisha-dark-text">Government Colleges</h2>
+                <div id="government-colleges" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Government colleges will be dynamically inserted here -->
+                </div>
+
+                <h2 class="text-2xl font-semibold mb-4 text-navdisha-dark-text">Private Colleges</h2>
+                <div id="private-colleges" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Private colleges will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+    const collegeSuggestionsContainer = document.getElementById('college-suggestions');
+    const governmentColleges = document.getElementById('government-colleges');
+    const privateColleges = document.getElementById('private-colleges');
+    const loadingSpinner = document.getElementById('loading-spinner');
+
+    // ✅ Sample hardcoded colleges
+    const sampleColleges = [
+        {
+            name: "IIT Delhi",
+            description: "Premier government institute for engineering and technology.",
+            type: "Government"
+        },
+        {
+            name: "AIIMS Delhi",
+            description: "Top medical college in India for MBBS and research.",
+            type: "Government"
+        },
+        {
+            name: "Delhi University (DU)",
+            description: "Renowned central university offering diverse programs.",
+            type: "Government"
+        },
+        {
+            name: "BITS Pilani",
+            description: "Leading private institute for engineering and management.",
+            type: "Private"
+        },
+        {
+            name: "Manipal University",
+            description: "Well-known private university with global recognition.",
+            type: "Private"
+        },
+        {
+            name: "SRM Institute of Science and Technology",
+            description: "Popular private university offering engineering and medical courses.",
+            type: "Private"
+        }
+    ];
+
+    // Function to render the college cards
+    function renderCollegeCards(colleges) {
+        governmentColleges.innerHTML = '';
+        privateColleges.innerHTML = '';
+
+        colleges.forEach(college => {
+            const card = document.createElement('div');
+            card.classList.add('college-card', 'p-6', 'rounded-2xl', 'shadow-lg', 'flex', 'flex-col', 'overflow-hidden', 'relative');
+            
+            const header = document.createElement('div');
+            header.classList.add('p-3', 'bg-navdisha-green-light', 'rounded-t-2xl', 'absolute', 'top-0', 'left-0', 'w-full', 'text-sm', 'font-semibold', 'text-navdisha-button-green', 'text-center');
+            header.textContent = college.name;
+            card.appendChild(header);
+
+            const body = document.createElement('div');
+            body.classList.add('mt-12', 'p-2', 'text-navdisha-dark-text', 'text-base', 'text-center');
+            body.textContent = college.description;
+            card.appendChild(body);
+
+            if (college.type === "Government") {
+                governmentColleges.appendChild(card);
+            } else if (college.type === "Private") {
+                privateColleges.appendChild(card);
+            }
+        });
+        collegeSuggestionsContainer.classList.remove('hidden');
+    }
+
+    // ✅ Load sample data directly
+    function loadSampleColleges() {
+        loadingSpinner.classList.add('hidden');
+        renderCollegeCards(sampleColleges);
+    }
+
+    document.addEventListener('DOMContentLoaded', loadSampleColleges);
+</script>
+
+    
+    </script>
+</body>
+</html>

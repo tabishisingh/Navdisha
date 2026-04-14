@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Profile - Navdisha</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f2fff7;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* NAVBAR */
+    .nav {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 12px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .brand small {
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      margin-left: 18px;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(15,23,36,0.85);
+      padding: 12px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: #2aa65b;
+      box-shadow: inset 0 -2px 0 0 #2aa65b;
+    }
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+    }
+
+    /* PROFILE CONTAINER */
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    h2 { text-align:center; margin-bottom:20px; color:#2aa65b; }
+    p { font-size:15px; margin:6px 0; }
+    strong { color:#24924b; }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <div class="nav" role="navigation" aria-label="Main navigation">
+    <a class="brand" href="index.html">
+      <div class="header">
+        <img src="sih photo.jpg" alt="Navdisha Logo" style="height: 50px; width: 50px; vertical-align: middle; border-radius:10px;">
+      </div>
+      <div>
+        <h1>Navdisha</h1>
+        <small>"Find Your Stream . Fuel Your Dream"</small>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="stream.html">Stream Analysis</a>
+      <a href="career.html">Career Paths</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="colleges.html">Colleges</a>
+      <a href="exams.html">Exams</a>
+      <a href="profile.html" class="active">
+  <img src="https://i.pinimg.com/564x/3f/9f/5b/3f9f5b8c9f31ce16c79d48b9eeda4de0.jpg" alt="Profile" class="profile-logo" width="40" height="40"> 
+</a>
+      <a href="login.html">Logout</a>
+    </nav>
+
+    <button class="menu-toggle" onclick="toggleLinks()">☰</button>
+  </div>
+
+  <!-- PROFILE CONTENT -->
+  <div class="container">
+    <h2> <img src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?semt=ais_hybrid&w=740&q=80" alt="Profile" class="profile-logo" width="170" height="170"> </h2>
+    <div id="profileDetails"></div>
+  </div>
+
+  <script>
+    // Toggle nav links for mobile
+    function toggleLinks() {
+      const links = document.querySelector('.nav-links');
+      if (!links) return;
+      links.style.display = (links.style.display === 'flex') ? 'none' : 'flex';
+      links.style.flexDirection = 'column';
+      links.style.alignItems = 'center';
+      links.style.gap = '8px';
+      links.style.padding = '12px 0';
+    }
+
+    // Load profile data from localStorage
+    const profile = JSON.parse(localStorage.getItem("userProfile"));
+    const container = document.getElementById("profileDetails");
+    if(profile){
+      container.innerHTML = `
+        <p><strong>Name:</strong> ${profile.name}</p>
+        <p><strong>Email:</strong> ${profile.email}</p>
+        <p><strong>Gender:</strong> ${profile.gender}</p>
+        <p><strong>Phone:</strong> ${profile.phone}</p>
+        <p><strong>Age:</strong> ${profile.age}</p>
+        <p><strong>Status:</strong> ${profile.status}</p>
+        <p><strong>Institution:</strong> ${profile.institution}</p>
+      `;
+    } else {
+      container.innerHTML = "<p>No profile found. Please <a href='index.html#profile'>create one</a>.</p>";
+    }
+  </script>
+</body>
+</html>

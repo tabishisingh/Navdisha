@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Suggestions - Navdisha</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'navdisha-green-light': '#E9F5EF',
+            'navdisha-green': '#9AE6B4',
+            'navdisha-dark-text': '#2D3748',
+            'navdisha-button-green': '#48BB78',
+            'navdisha-link-color': '#4A5568',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F7FAFC; }
+    .career-card { background-color: white; transition: transform 0.2s, box-shadow 0.2s; }
+    .career-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body class="text-navdisha-dark-text">
+
+  
+
+ <!-- NAVBAR START -->
+<style>
+  .nav {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .brand {
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    text-decoration: none; 
+    color: inherit;
+  }
+  .brand .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #2aa65b, #24924b);
+    box-shadow: 0 6px 14px rgba(36,146,75,0.15);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    margin-left: 18px;
+    flex: 1;
+    justify-content: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(15,23,36,0.85);
+    padding: 12px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .nav-links a.active,
+  .nav-links a:hover {
+    color: #2aa65b;
+    box-shadow: inset 0 -2px 0 0 #2aa65b;
+  }
+  .auth {
+    display: flex; 
+    gap: 10px; 
+    align-items: center;
+  }
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  /* Responsive */
+  @media (max-width:1000px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;margin-left:auto;}
+  }
+</style>
+
+<div class="nav">
+  <a class="brand" href="#">
+     <div class="header">
+      <img src="sih photo.jpg" alt="Navdisha Logo" style="height: 60px; width: 60px; vertical-align: middle;">
+      <span style="display: none;">Navdisha</span> <!-- Keep text for accessibility if needed -->
+    </div>
+    <div>
+      <h1>Navdisha</h1>
+      <div style="font-size:11px;color:#6b7280">"Find Your Stream . Fuel Your Dream"</div>
+    </div>
+  </a>
+
+  <nav class="nav-links">
+    <a href="index.html" >Home</a>
+    <a href="stream.html">Stream Analysis</a>
+    <a href="career.html" class="active">Career Paths</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="colleges.html">Colleges</a>
+    <a href="exams.html">Exams</a>
+     <a href="profile.html">
+  <img src="https://i.pinimg.com/564x/3f/9f/5b/3f9f5b8c9f31ce16c79d48b9eeda4de0.jpg" alt="Profile" class="profile-logo" width="40" height="40">
+</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <div class="auth">
+    <button class="menu-toggle" onclick="toggleLinks()">☰</button>
+  </div>
+</div>
+
+<script>
+  function toggleLinks(){
+    const links = document.querySelector('.nav-links');
+    if(!links) return;
+    links.style.display = (links.style.display === 'flex') ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.alignItems = 'center';
+    links.style.gap = '8px';
+    links.style.padding = '12px 0';
+  }
+</script>
+<!-- NAVBAR END -->
+
+
+  <div class="auth" aria-hidden="false">
+    <button class="menu-toggle" aria-label="Open menu" onclick="toggleLinks()">☰</button>
+  </div>
+</div>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <section class="p-8 rounded-2xl flex flex-col items-center">
+      <h1 class="text-3xl font-bold mb-6 text-center">Your Recommended Careers</h1>
+      <div id="loading-spinner" class="text-center p-8">
+        <svg class="animate-spin h-10 w-10 text-navdisha-button-green mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <p class="mt-4 text-lg">Analyzing your quiz results...</p>
+      </div>
+      <div id="suggestions-display" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <script>
+    const apiKey = "YOUR_GEMINI_API_KEY"; // replace with your key
+    const suggestionsDisplay = document.getElementById('suggestions-display');
+    const loadingSpinner = document.getElementById('loading-spinner');
+
+    // Fallback data
+    const fallbackCareers = [
+      { career: "Data Scientist", description: "Analyze and interpret complex data to help decision-making." },
+      { career: "Software Engineer", description: "Build and maintain software systems and apps." },
+      { career: "Civil Services", description: "Work in administrative roles for the government (IAS/IPS/IFS)." },
+    ];
+
+    // Render cards
+    function renderSuggestionCards(suggestions) {
+      suggestionsDisplay.innerHTML = '';
+      suggestions.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'career-card p-6 rounded-2xl shadow-lg flex flex-col text-center';
+        card.innerHTML = `
+          <h3 class="font-bold text-lg mb-2">${s.career}</h3>
+          <p class="text-gray-600">${s.description}</p>
+        `;
+        suggestionsDisplay.appendChild(card);
+      });
+      suggestionsDisplay.classList.remove('hidden');
+    }
+
+    // Call Gemini API
+    async function callGeminiAPI(prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`;
+      const payload = { contents: [{ parts: [{ text: prompt }] }] };
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+
+      // Extract JSON only
+      const match = text.match(/\[[\s\S]*\]/);
+      if (match) {
+        try {
+          return JSON.parse(match[0]);
+        } catch (e) {
+          console.error("Parse error:", e);
+        }
+      }
+      return null;
+    }
+
+    async function loadSuggestions() {
+      loadingSpinner.classList.remove("hidden");
+      suggestionsDisplay.classList.add("hidden");
+
+      const prompt = `Based on the quiz results: "I like problem-solving and technology", suggest 3 careers.
+      Respond as a JSON array of { "career": string, "description": string }.`;
+
+      try {
+        const result = await callGeminiAPI(prompt);
+        loadingSpinner.classList.add("hidden");
+        renderSuggestionCards(result && result.length ? result : fallbackCareers);
+      } catch (err) {
+        console.error("API error:", err);
+        loadingSpinner.classList.add("hidden");
+        renderSuggestionCards(fallbackCareers);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadSuggestions);
+  </script>
+</body>
+</html>
